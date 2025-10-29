@@ -137,14 +137,6 @@ Uma coleção do Postman acompanha o projeto (ver pasta `docs/` ou recursos forn
 2. Configure a variável de ambiente `base_url` com o endereço em que a API está rodando (por exemplo, `http://localhost:8000`).
 3. Execute os requests na ordem recomendada.  Os resultados esperados estão descritos nos apêndices do relatório de projeto.
 
-## Contribuição
-
-Contribuições são bem‑vindas!  Siga estas etapas para sugerir melhorias ou correções:
-
-1. Fork deste repositório e crie uma *branch* para sua feature: `git checkout -b feature/descrição`.
-2. Implemente as alterações seguindo o padrão de código PSR‑12 e adicione testes quando necessário.
-3. Faça *commit* das mudanças e abra um *pull request* descrevendo o motivo e o contexto da contribuição.
-
 ## Licença
 
 Este projeto segue a [Licença MIT](https://opensource.org/licenses/MIT).  Consulte o arquivo `LICENSE.md` para obter mais informações.
