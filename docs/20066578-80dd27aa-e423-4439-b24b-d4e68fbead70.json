@@ -1,0 +1,1502 @@
+{
+	"info": {
+		"_postman_id": "20066578-80dd27aa-e423-4439-b24b-d4e68fbead70",
+		"name": "SGHSS API - Evidências (EV-001 a EV-010) [v2]",
+		"description": "Coleção corrigida: URLs explícitas (protocol/host/port/path) para exibir endpoints corretamente no Postman.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "00 - Setup (Usuários e Registros de Apoio)",
+			"item": [
+				{
+					"name": "Login Admin (gera {{adminToken}})",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "56756845-48b3-4d54-b13e-b764c8a6a819",
+								"exec": [
+									"",
+									"pm.test(\"Status 200 (login admin)\", function(){ pm.response.to.have.status(200); });",
+									"var data = pm.response.json();",
+									"pm.collectionVariables.set(\"adminToken\", data.token || \"\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-ca18053d-a563-499b-859c-7ddb3160d9fc",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/login",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lista Usuários",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "56756845-48b3-4d54-b13e-b764c8a6a819",
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-0b6fde37-8d08-4954-b9ce-f1dff500ab15",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/teste",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"teste"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Usuário Profissional 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "86cb38ce-a876-4cad-a229-96e1af7e3d86",
+								"exec": [
+									"",
+									"pm.test(\"201 Created (register prof1)\", function(){ pm.response.to.have.status(201); });",
+									"var u = pm.response.json();",
+									"pm.collectionVariables.set(\"prof1UserId\", u.id);",
+									"pm.collectionVariables.set(\"profissional1Id\", u.profissional.id);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-b4d76502-1241-4a01-83fb-798c8eba8fe2",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Profissional 1\",\n  \"email\": \"{{prof1Email}}\",\n  \"password\": \"{{prof1Password}}\",\n  \"role\": \"profissional\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/register",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Profissional 1 (gera {{prof1Token}})",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "5a442884-de0e-4b99-9852-a6c0970e52d6",
+								"exec": [
+									"",
+									"pm.test(\"Status 200 (login prof1)\", function(){ pm.response.to.have.status(200); });",
+									"var data = pm.response.json();",
+									"pm.collectionVariables.set(\"prof1Token\", data.token || \"\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-ea7f95a1-1da3-4d7d-99e8-2b435969d3a8",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{prof1Email}}\",\n  \"password\": \"{{prof1Password}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/login",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Completar Profissional 1 (dados)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "381d97f5-3117-48e9-ba45-483df2e20acc",
+								"exec": [
+									"",
+									"pm.test(\"200 OK (profissional1)\", function(){ pm.response.to.have.status(200); });",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-ba1cdf47-8543-4573-bbc7-7215b69470b0",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Dr. João Prof1\",\n  \"especialidade\": \"Clínico Geral\",\n  \"registro_conselho\": \"CRM-0001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/profissionais/{{profissional1Id}}",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"profissionais",
+								"{{profissional1Id}}"
+							]
+						},
+						"description": "Se sua API aceitar, depois atualize com user_id = {{prof1UserId}}."
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Usuário Profissional 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "2c9b6cda-c429-491e-b395-edfcb417bd91",
+								"exec": [
+									"",
+									"pm.test(\"201 Created (register prof2)\", function(){ pm.response.to.have.status(201); });",
+									"var u = pm.response.json();",
+									"pm.collectionVariables.set(\"prof2UserId\", u.id);",
+									"pm.collectionVariables.set(\"profissional2Id\", u.profissional.id);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-830fc8a2-783e-4737-9504-73d63e70ba28",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Profissional 2\",\n  \"email\": \"{{prof2Email}}\",\n  \"password\": \"{{prof2Password}}\",\n  \"role\": \"profissional\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/register",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Profissional 2 (gera {{prof2Token}})",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"Status 200 (login prof2)\", function(){ pm.response.to.have.status(200); });",
+									"var data = pm.response.json();",
+									"pm.collectionVariables.set(\"prof2Token\", data.token || \"\");"
+								],
+								"type": "text/javascript",
+								"id": "f7267386-5287-452c-b894-232b0155ce4b"
+							}
+						}
+					],
+					"id": "20066578-cef418b8-9049-4ebd-8499-06bf9ead90f9",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{prof2Email}}\",\n  \"password\": \"{{prof2Password}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/login",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Completa Profissional 2 (dados)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "9d7ab293-fc5e-4822-8850-53673dac60f9",
+								"exec": [
+									"",
+									"pm.test(\"200 OK (profissional2)\", function(){ pm.response.to.have.status(200); });",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-12379f7e-15f5-4d5e-94f1-31cdbf5cdf84",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Dra. Ana Prof2\",\n  \"especialidade\": \"Cardiologia\",\n  \"registro_conselho\": \"CRM-0002\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/profissionais/{{profissional2Id}}",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"profissionais",
+								"{{profissional2Id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Usuário Paciente 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "00bec696-5205-4925-8100-b03fb4af7bdc",
+								"exec": [
+									"",
+									"pm.test(\"201 Created (register paciente1)\", function(){ pm.response.to.have.status(201); });",
+									"var u = pm.response.json();",
+									"pm.collectionVariables.set(\"pacienteUserId\", u.id);",
+									"pm.collectionVariables.set(\"pacienteId\", u.paciente.id);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "d6c116f8-387f-47c8-9ec0-118cbfedf0ce",
+								"exec": [
+									"if (!pm.variables.get('pacienteId')) {",
+									"    console.log('pacienteId não definido, abortando requisição');",
+									"    postman.setNextRequest(null);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-abaf8285-552b-4eae-b6e3-d4621be4553a",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"{{nomePacienteCreated}}\",\n  \"email\": \"{{pacienteEmail}}\",\n  \"password\": \"{{pacientePassword}}\",\n  \"role\": \"paciente\",\n  \"paciente_id\": \"{{pacienteId}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/register",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listagem de consultas",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "00bec696-5205-4925-8100-b03fb4af7bdc",
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-3be75028-e131-4640-9b01-532ac4fcc041",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/consultas",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"consultas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listagem de Profissionais",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "00bec696-5205-4925-8100-b03fb4af7bdc",
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-e4ff70f4-eb1a-4dd3-9e33-4af0e3fcc875",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/profissionais",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"profissionais"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listagem de Pacientes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "00bec696-5205-4925-8100-b03fb4af7bdc",
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-8295f616-40ba-4a89-8dc0-f56ef25dc8fd",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/pacientes",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"pacientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Paciente 1 (gera {{pacienteToken}})",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"Status 200 (login paciente)\", function(){ pm.response.to.have.status(200); });",
+									"var data = pm.response.json();",
+									"pm.collectionVariables.set(\"pacienteToken\", data.token || \"\");"
+								],
+								"type": "text/javascript",
+								"id": "9be0f9a0-b703-49f8-9962-da64623da36a"
+							}
+						}
+					],
+					"id": "20066578-c8e22779-8dd2-44f2-a8b3-82717d4a190d",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{pacienteEmail}}\",\n  \"password\": \"{{pacientePassword}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/login",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"id": "20066578-f5977dd0-734a-423f-91ad-994c96bfed7a"
+		},
+		{
+			"name": "01 - Evidências (EV-001 a EV-010)",
+			"item": [
+				{
+					"name": "EV-001 | POST /login | Credenciais válidas (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"Status 200\", function(){ pm.response.to.have.status(200); });",
+									"var data = pm.response.json();",
+									"pm.collectionVariables.set(\"adminToken\", data.token || \"\");"
+								],
+								"type": "text/javascript",
+								"id": "8c527e1d-1a1e-496c-87c4-eccb175ac280"
+							}
+						}
+					],
+					"id": "20066578-5e321e8d-ce1d-436c-b33c-a74396c860ae",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/login",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-002 | POST /login | Senha incorreta",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"401 Unauthorized\", function(){ pm.response.to.have.status(401); });"
+								],
+								"type": "text/javascript",
+								"id": "a5b2205b-f923-46ea-af37-5625f5bb895a"
+							}
+						}
+					],
+					"id": "20066578-996c6627-7fc4-44e3-b043-171911be8c39",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"senha_errada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/login",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-003 | POST /pacientes | Payload completo válido",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "20ac662f-ca8e-4cac-b231-da90eeccab7d",
+								"exec": [
+									"",
+									"pm.test(\"201 Created\", function(){ pm.response.to.have.status(201); });",
+									"const u = pm.response.json();",
+									"pm.collectionVariables.set(\"pacienteId\", u.id);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-e5c1703c-3a2f-4347-91b4-3f4cefd4f5a8",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Paciente Zero Um\",\n  \"cpf\": \"02525520165\",\n  \"nascimento\": \"1997-06-17\",\n  \"telefone\": \"(51)99660-3620\",\n  \"endereco\": \"R. Ramiro Barcelos, 1755\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/pacientes",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"pacientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-004 | POST /pacientes | Campos obrigatórios ausentes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "4da8f4ac-1b6d-4f43-bbed-cb0dde7db80c",
+								"exec": [
+									"",
+									"pm.test(\"422 Unprocessable Entity\", function(){ pm.response.to.have.status(422); });"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-1aa65475-1e99-47ab-af6e-72726ccf952b",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cpf\": \"05144223191\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/pacientes",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"pacientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-005 | POST /consultas | Slot livre (sem conflito)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"201 Created\", function(){ pm.response.to.have.status(201); });",
+									"var c = pm.response.json();",
+									"pm.collectionVariables.set(\"consultaIdOk\", c.id);"
+								],
+								"type": "text/javascript",
+								"id": "d2c51eff-0461-4a46-bad0-1ab71be81e9c"
+							}
+						}
+					],
+					"id": "20066578-b34fd973-9898-4523-b1a5-1dc978afc6b9",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{prof1Token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paciente_id\": \"{{pacienteId}}\",\n  \"profissional_id\": \"{{profissional1Id}}\",\n  \"data_hora\": \"{{consultaDataHora}}\",\n  \"status\": \"marcada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/consultas",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"consultas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-006 | POST /consultas | Slot ocupado (conflito)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"409 Conflict (ou 422)\", function(){ pm.expect([409,422]).to.include(pm.response.code); });"
+								],
+								"type": "text/javascript",
+								"id": "fbd86813-00c7-4dee-b919-47041aa186b0"
+							}
+						}
+					],
+					"id": "20066578-d8965118-57b1-46b7-affc-ce4e8b6a92aa",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{prof1Token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paciente_id\": \"{{pacienteId}}\",\n  \"profissional_id\": \"{{profissional1Id}}\",\n  \"data_hora\": \"{{consultaDataHora}}\",\n  \"status\": \"marcada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/consultas",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"consultas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-007 | POST /prontuarios | Profissional da consulta",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "9379efcd-ea63-4a9e-9b32-5aa649f53285",
+								"exec": [
+									"",
+									"pm.test(\"201 Created\", function(){ pm.response.to.have.status(201); });"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-7a8d645f-6a29-4e14-82cb-f54643e28c50",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{prof1Token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"consulta_id\": \"{{consultaIdOk}}\",\n  \"conteudo\": \"Evolução: paciente com problema leve; prescrito analgésico; retorno em 7 dias.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/prontuarios",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"prontuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-008 | POST /prontuarios | Profissional diferente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"403 Forbidden\", function(){ pm.response.to.have.status(403); });"
+								],
+								"type": "text/javascript",
+								"id": "ead8c795-9828-4dc5-9c07-05b144e3fbe5"
+							}
+						}
+					],
+					"id": "20066578-aa6615f5-3c19-4353-ae11-47cfd5eee424",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{prof2Token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"consulta_id\": \"{{consultaIdOk}}\",\n  \"conteudo\": \"Tentativa indevida de registro.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/prontuarios",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"prontuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SUPORTE | POST /receitas | Criar receita (execute antes do EV-009)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "ebc317b3-a447-4de1-8736-1324284c31c8",
+								"exec": [
+									"",
+									"pm.test(\"201 Created\", function(){ pm.response.to.have.status(201); });",
+									"var r = pm.response.json();",
+									"pm.collectionVariables.set(\"receitaId\", r.id);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-ddadf0c1-9fef-488e-8430-fe3572feab93",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{prof1Token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paciente_id\": \"{{pacienteId}}\",\n  \"user_id\": \"{{pacienteUserId}}\",\n  \"itens\": \"[{\\\"medicamento\\\":\\\"Dipirona 500mg\\\",\\\"dose\\\":\\\"1cp 8/8h\\\"}]\",\n  \"observacoes\": \"Hidratar e repouso\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/receitas",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"receitas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-009 | GET /receitas?paciente={{pacienteId}} | Paciente autenticado",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "09df05de-16b6-468f-b558-7617f1191b9c",
+								"exec": [
+									"",
+									"pm.test(\"200 OK\", function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "20066578-366bdec5-839a-4060-a4d3-8fff0c141137",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{paciente2Token}}"
+							}
+						],
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/receitas?paciente_id={{paciente2Id}}",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"receitas"
+							],
+							"query": [
+								{
+									"key": "paciente_id",
+									"value": "{{paciente2Id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EV-010 | GET /logs | Admin autenticado",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"200 OK\", function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript",
+								"id": "5811d860-d717-4d02-bc9f-46450ecbb837"
+							}
+						}
+					],
+					"id": "20066578-b5cd676a-8125-4b1e-950d-7bab0457f484",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{protocol}}://{{host}}:{{port}}/{{apiPrefix}}/logs",
+							"protocol": "{{protocol}}",
+							"host": [
+								"{{host}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"{{apiPrefix}}",
+								"logs"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"id": "20066578-c8ab8ef6-075f-4f78-8644-08ee73d27655"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "77690485-987f-436c-a0a9-f04412e758a6",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"pm.request.headers.add({\r",
+					"    key: \"Accept\",\r",
+					"    value: \"application/json\"\r",
+					"});"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "74fe0d7a-b93c-485f-9f6d-84bc8150df2c",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "protocol",
+			"value": "http"
+		},
+		{
+			"key": "host",
+			"value": "localhost"
+		},
+		{
+			"key": "port",
+			"value": "8000"
+		},
+		{
+			"key": "apiPrefix",
+			"value": "api"
+		},
+		{
+			"key": "adminEmail",
+			"value": "admin@sghss.local"
+		},
+		{
+			"key": "adminPassword",
+			"value": "123456"
+		},
+		{
+			"key": "adminToken",
+			"value": ""
+		},
+		{
+			"key": "prof1Email",
+			"value": "prof1@sghss.local"
+		},
+		{
+			"key": "prof1Password",
+			"value": "123456"
+		},
+		{
+			"key": "prof1Token",
+			"value": ""
+		},
+		{
+			"key": "profissional1Id",
+			"value": ""
+		},
+		{
+			"key": "prof1UserId",
+			"value": ""
+		},
+		{
+			"key": "prof2Email",
+			"value": "prof2@sghss.local"
+		},
+		{
+			"key": "prof2Password",
+			"value": "123456"
+		},
+		{
+			"key": "prof2Token",
+			"value": ""
+		},
+		{
+			"key": "profissional2Id",
+			"value": ""
+		},
+		{
+			"key": "prof2UserId",
+			"value": ""
+		},
+		{
+			"key": "nomePacienteCreated",
+			"value": ""
+		},
+		{
+			"key": "pacienteEmail",
+			"value": "pac1@sghss.local"
+		},
+		{
+			"key": "pacientePassword",
+			"value": "123456"
+		},
+		{
+			"key": "pacienteToken",
+			"value": ""
+		},
+		{
+			"key": "pacienteId",
+			"value": ""
+		},
+		{
+			"key": "pacienteUserId",
+			"value": ""
+		},
+		{
+			"key": "consultaIdOk",
+			"value": ""
+		},
+		{
+			"key": "receitaId",
+			"value": ""
+		},
+		{
+			"key": "consultaDataHora",
+			"value": "2025-10-20T10:00:00"
+		}
+	]
+}
